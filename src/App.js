@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import './App.css';
 
 function App() {
@@ -9,6 +9,15 @@ function App() {
   const [mostrarResultados, setMostrarResultados] = useState(false);
   const [valorFuturo, setValorFuturo] = useState('');
   const [ganancia, setGanancia] = useState('');
+  const resultadosRef = useRef(null);
+
+  useEffect(() => {
+    if (mostrarResultados && resultadosRef.current) {
+      setTimeout(() => {
+        resultadosRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  }, [mostrarResultados]);
 
   const calcular = () => {
     const horas = parseFloat(inversionInicial);
@@ -123,7 +132,7 @@ function App() {
         </div>
 
         {mostrarResultados && (
-          <div className="results-container">
+          <div className="results-container" ref={resultadosRef}>
             <div className="result-card">
               <h3>Comisión Tienda</h3>
               <p className="result-value valor-futuro">{valorFuturo} €</p>
